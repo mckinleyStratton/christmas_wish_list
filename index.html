@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>McKinley’s Christmas Wish List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --spruce: #123a30; --spruce-deep: #0c2a23; --cranberry: #8e1f33; --cranberry-deep: #6f1627;
+    --snow: #f7f4ee; --gold: #e3b857; --ink: #1d2b27;
+    --display: "Young Serif", Georgia, serif;
+    --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body); font-size: 1.0625rem; line-height: 1.55; color: var(--snow); background: var(--spruce-deep); }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .flake { position: fixed; top: -3rem; z-index: -1; font-size: 1.75rem; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+  .view { position: relative; min-height: 100vh; padding: 3.5rem 1.5rem 4.5rem; }
+  .view::before { content: ""; position: absolute; inset: 0; background: var(--layer); z-index: -2; }
+  #home { --layer: var(--spruce); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4rem; }
+  #santa { --layer: var(--spruce-deep); }
+  #siblings { --layer: var(--cranberry); }
+
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1.05; margin: 0; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 7vw, 3rem); margin: 0 0 2rem; }
+
+  .choices { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+  .big {
+    display: block; width: min(100%, 18rem); padding: 1.4rem 1.5rem; text-align: center; text-decoration: none;
+    font-family: var(--display); font-size: 1.5rem; border-radius: 6px 22px 6px 22px; transition: transform .15s;
+  }
+  .big:hover { transform: translateY(-3px); }
+  .big.santa { background: var(--cranberry); color: var(--snow); border: 2px solid var(--gold); }
+  .big.sib { background: var(--snow); color: var(--spruce); border: 2px solid var(--gold); }
+
+  .wrap { max-width: 44rem; margin: 0 auto; }
+  .back { display: inline-block; margin-bottom: 2rem; color: inherit; font-weight: 600; }
+
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  li { background: var(--snow); color: var(--ink); border-radius: 6px 22px 6px 22px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.1rem; }
+  summary.row { cursor: pointer; list-style: none; }
+  summary.row::-webkit-details-marker { display: none; }
+  summary.row::after { content: ""; margin-left: auto; flex: none; width: .6rem; height: .6rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; }
+  details[open] > summary.row::after { transform: rotate(-135deg); }
+  summary.row:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+  .thumb { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 12px; background: #e9e3d6; display: grid; place-items: center; font-size: 2.2rem; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .text { min-width: 0; }
+  li h3 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+  li p { margin: .2rem 0 0; font-size: .97rem; color: #44524d; }
+  .prices { border-top: 1px solid #ddd6c8; padding: .4rem 1.1rem 1rem; background: #fbf9f4; }
+  .price-row { display: flex; align-items: center; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid #ece6d9; }
+  .price-row .store { flex: 1; font-weight: 600; }
+  .price-row .amt { font-variant-numeric: tabular-nums; }
+  .price-row a { color: var(--cranberry-deep); font-weight: 600; font-size: .95rem; }
+  #siblings .price-row a { color: var(--spruce); }
+  .snote { display: block; font-weight: 400; font-size: .85rem; color: #5f6b67; }
+  .tag { background: var(--gold); color: var(--ink); font-size: .8rem; font-weight: 600; padding: .1rem .6rem; border-radius: 999px; }
+  .checked { margin: .7rem 0 0; font-size: .88rem; color: #5f6b67; }
+  @media (max-width: 30rem) { .thumb { width: 3.75rem; height: 3.75rem; font-size: 1.8rem; } }
+</style>
+</head>
+<body>
+
+<main id="home" class="view">
+  <h1>McKinley’s Christmas Wish List</h1>
+  <div class="choices">
+    <a class="big santa" href="#santa">Santa wish list</a>
+    <a class="big sib" href="#siblings">Sibling wish list</a>
+  </div>
+</main>
+
+<main id="santa" class="view" hidden>
+  <div class="wrap">
+    <a class="back" href="#home">Back to start</a>
+    <h2>Santa wish list</h2>
+    <ul id="santa-list"></ul>
+  </div>
+</main>
+
+<main id="siblings" class="view" hidden>
+  <div class="wrap">
+    <a class="back" href="#home">Back to start</a>
+    <h2>Sibling wish list</h2>
+    <ul id="siblings-list"></ul>
+  </div>
+</main>
+
+<script>
+  /* EDIT YOUR LISTS HERE.
+     Each gift:
+       name     (required)
+       note     (optional)
+       image    (optional) a picture file in your repository, like "images/headphones.jpg", or a full web address of a picture
+       emoji    (used when there is no image)
+       prices   (optional) a list of { store, price, link }. The lowest price is marked automatically.
+       priceNote (optional) a line under the prices, like "Prices checked Dec 7, 2026." */
+  const santaGifts = [
+    { name: "SodaStream Fountain", note: "Black. Makes soda and sparkling water at the touch of a button.", emoji: "🥤", image: "images/sodastream.jpg", noLowest: true,
+      priceNote: "Prices checked Dec 6, 2026. Kits and bundles differ, so check what’s included.",
+      prices: [
+        { store: "SodaStream (official)", price: null, priceText: "See site", link: "https://sodastream.com/products/fountain?variant=44329705996330" },
+        { store: "Crate & Barrel (via Havenly)", note: "Discount applied in cart", price: 179.95, link: "https://havenly.com/products/details/Sodastream-Fountain-Sparkling-Water-Machine-Crate-and-Barrel-177984818" },
+        { store: "Walmart (with Pepsi Zero mix)", price: 189.00, link: "https://business.walmart.com/cp/1644998" },
+        { store: "Target (bundle with extras)", price: 249.99, link: "https://www.target.com/p/sodastream-fountain-black-sparkling-water-machine-bundle/-/A-1014377262" } ] },
+    { name: "Meta Quest 3 VR headset (512GB)", note: "For gaming. A wireless headset that also connects to a PC.", emoji: "🥽", image: "images/quest3.jpg", noLowest: true,
+      priceNote: "These prices move around with sales and the listings differ, so check the site before buying.",
+      prices: [
+        { store: "Best Buy", price: 599.99, link: "https://www.bestbuy.com/product/meta-quest-3-512gb--virtual-reality-headset-without-wires-thirty-percent-sharper-resolution-2x-graphical-processing-white/6554912" },
+        { store: "Walmart", note: "Stock and price differ between listings", price: 599.00, link: "https://www.walmart.com/ip/3551794083" } ] },
+    { name: "Apple Pencil Pro", note: "The newest generation of Apple Pencil.", emoji: "✏️", image: "images/pencil-pro.jpg", noLowest: true,
+      priceNote: "Prices seen Mar 2026. Amazon and others run sales on this regularly.",
+      prices: [
+        { store: "Best Buy", note: "Search for “Apple Pencil Pro”", price: 127.99, link: "" },
+        { store: "Target", price: 129.00, link: "https://www.target.com/s/pencil+pro" } ] },
+    { name: "Subaru oil change and tire rotation package", note: "3 oil changes and 3 tire rotations for my 2017 Subaru Crosstrek, from a Salt Lake area shop.", emoji: "🚗", image: "images/subaru-service.jpg" }
+  ];
+
+  const siblingGifts = [
+    { name: "Cute bath sheet set", note: "Style and store links coming soon.", emoji: "🛁", image: "images/bath-sheets.jpg" },
+    { name: "Cute bed sheet set (queen)", note: "Style and store links coming soon.", emoji: "🛏️", image: "images/bed-sheets.jpg" },
+    { name: "Wooden cutting boards (big)", note: "Style and store links coming soon.", emoji: "🪵", image: "images/cutting-boards.jpg" },
+    { name: "AMC membership", note: "For a few months or a year.", emoji: "🎬", image: "images/amc.jpg",
+      priceNote: "Price varies by location. 3-month minimum, then it renews monthly.",
+      prices: [ { store: "AMC Stubs A-List", price: null, priceText: "$29.99 / month", link: "https://www.amctheatres.com/amcstubs/alist/classic" } ] },
+    { name: "Really good, sturdy kitchen scissors", note: "Multiple pairs.", emoji: "✂️", image: "images/kitchen-scissors.jpg" },
+    { name: "Candles", note: "Bellevue Luxury 6-pack: six 5 oz soy-blend jar candles with metal lids, six scents.", emoji: "🕯️", image: "images/candles.jpg",
+      priceNote: "Costco warehouse price, members only. Costco.com is usually a bit higher. Checked Dec 6.",
+      prices: [ { store: "Costco", price: 19.99, link: "https://www.costco.com/p/-/bellevue-luxury-candles-6-pack-jar-set-with-metal-lid/4201030572" } ] },
+    { name: "Cute couch pillows", note: "Style and store links coming soon.", emoji: "🛋️", image: "images/couch-pillows.jpg" }
+  ];
+
+  function render(items, listId) {
+    const list = document.getElementById(listId);
+    items.forEach(function (item) {
+      const li = document.createElement("li");
+      const hasPrices = item.prices && item.prices.length;
+      const row = document.createElement(hasPrices ? "summary" : "div");
+      row.className = "row";
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      if (item.image) {
+        const img = document.createElement("img");
+        img.src = item.image; img.alt = item.name; img.loading = "lazy";
+        img.onerror = function () { img.remove(); thumb.textContent = item.emoji || "🎁"; };
+        thumb.appendChild(img);
+      } else {
+        thumb.textContent = item.emoji || "🎁";
+      }
+      row.appendChild(thumb);
+
+      const text = document.createElement("div");
+      text.className = "text";
+      const h = document.createElement("h3");
+      h.textContent = item.name;
+      text.appendChild(h);
+      if (item.note) { const p = document.createElement("p"); p.textContent = item.note; text.appendChild(p); }
+      row.appendChild(text);
+
+      if (!hasPrices) { li.appendChild(row); list.appendChild(li); return; }
+
+      const details = document.createElement("details");
+      details.appendChild(row);
+      const box = document.createElement("div");
+      box.className = "prices";
+      const priced = item.prices.filter(function (r) { return typeof r.price === "number"; }).sort(function (a, b) { return a.price - b.price; });
+      const sorted = priced.concat(item.prices.filter(function (r) { return typeof r.price !== "number"; }));
+      sorted.forEach(function (r) {
+        const line = document.createElement("div");
+        line.className = "price-row";
+        const store = document.createElement("span");
+        store.className = "store"; store.textContent = r.store;
+        if (r.note) { const sn = document.createElement("small"); sn.className = "snote"; sn.textContent = r.note; store.appendChild(sn); }
+        line.appendChild(store);
+        if (!item.noLowest && priced.length && r.price === priced[0].price && priced[priced.length - 1].price !== priced[0].price) {
+          const tag = document.createElement("span");
+          tag.className = "tag"; tag.textContent = "Lowest";
+          line.appendChild(tag);
+        }
+        const amt = document.createElement("span");
+        amt.className = "amt"; amt.textContent = typeof r.price === "number" ? "$" + r.price.toFixed(2) : (r.priceText || "Check the site");
+        line.appendChild(amt);
+        if (r.link) {
+          const a = document.createElement("a");
+          a.href = r.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "View";
+          line.appendChild(a);
+        }
+        box.appendChild(line);
+      });
+      if (item.priceNote) { const n = document.createElement("p"); n.className = "checked"; n.textContent = item.priceNote; box.appendChild(n); }
+      details.appendChild(box);
+      li.appendChild(details);
+      list.appendChild(li);
+    });
+  }
+  render(santaGifts, "santa-list");
+  render(siblingGifts, "siblings-list");
+
+  /* Page switching: the start page, #santa, and #siblings */
+  const pages = ["home", "santa", "siblings"];
+  function showPage() {
+    const name = location.hash.slice(1);
+    const current = pages.indexOf(name) > -1 ? name : "home";
+    pages.forEach(function (id) { document.getElementById(id).hidden = (id !== current); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", showPage);
+  showPage();
+
+  /* Falling emojis */
+  const rainEmojis = ["🎄", "⭐", "🎁", "❄️", "⛄", "🔔", "🧦", "🍪", "🕯️", "🍬", "🎅", "🎀", "🥛"];
+  function dropEmoji() {
+    const e = document.createElement("div");
+    e.className = "flake";
+    e.textContent = rainEmojis[Math.floor(Math.random() * rainEmojis.length)];
+    e.style.left = Math.random() * 95 + "vw";
+    const seconds = 6 + Math.random() * 5;
+    e.style.animationDuration = seconds + "s";
+    document.body.appendChild(e);
+    setTimeout(function () { e.remove(); }, seconds * 1000);
+  }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    function drip() { dropEmoji(); if (Math.random() < 0.6) setTimeout(dropEmoji, 700); }
+    setTimeout(drip, 500);
+    setInterval(drip, 2500);
+  }
+</script>
+</body>
+</html>
